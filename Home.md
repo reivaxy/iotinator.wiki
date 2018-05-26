@@ -18,10 +18,17 @@ What happens next?
 
 Here is an illustrated chronology:
 
-| Action you take | iotinator screen | Module screen |
-|-|-|-|
-| Power iotinator up.  | <img src="/reivaxy/iotinator/blob/master/resources/itoniator_init.jpg" width="200px"/>| |
-||The screen is showing the module's name "iotinator", then a steady wifi icon "outbound", then the default ssid "iotinator" opened by the module as an Access Point, and the "Please initialize" message.||
+| iotinator action/screen | Module action/screen |
+|:-:|:-:|
+| Power iotinator up, first time after flashing the software.<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/itoniator_init.jpg"/>| |
+|The screen is showing the module's name "iotinator", then a steady wifi icon "outbound", then the default ssid "iotinator" opened by the module as an Access Point, and the "Please initialize" message.||
+|"Please initialize" means you need to initialize the master module, and to do that just connect your mobile phone to the "iotinator" wifi network, with password "iotinator", and put the displayed ip in your browser's url bar<br/><br/>Fill in the fields, hit the submit button, your settings will be saved in the EEPROM.||
+|Once initialized, the module will alternatively display the new ssid (I chose to call it "XiotWifi" here) and it's ip on it, as well as your home wifi ssid and it's ip on it. After a few seconds, it also should display the current date and time.<br/>Yes, it is connected to your home wifi AND exposes its own ssid!<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/iotinator_ready.jpg"/>||
+||Power the switch module up, first time after flashing the software.<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/switch_init1.jpg"/>|
+||The screen will show the module's title, "Switch", a blinking wifi icon "inbound" and a message saying it's trying to connect to the "iotinator" ssid. But the master no longer exposes the "iotinator" ssid !|
+|Press the reset button on iotinator. It will then reopen the default "iotinator" ssid for 30 seconds and display a second counter in the bottom right corner||
+||The Switch module was just waiting for a "iotinator" wifi network! It will then connect to it!<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/switch_init2.jpg"/>|
+|The master module got the Switch module registration request<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/iotinator_registration.jpg"/> ||
 
 
 
