@@ -22,7 +22,7 @@ Here is an illustrated chronology:
 |:-:|:-:|
 | Power iotinator up, first time after flashing the software.<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/iotinator_init.jpg"/>| |
 |The screen is showing the module's name "iotinator", then a steady "outbound" wifi icon, then the default ssid "iotinator" opened by the module as an Access Point, and the "Please initialize" message.||
-|"Please initialize" means you need to initialize the master module, and to do that just connect your mobile phone to the "iotinator" wifi network, with password "iotinator", and put the displayed ip in your browser's url bar<br/><br/>Fill in the fields, hit the submit button, your settings will be saved in the EEPROM.||
+|"Please initialize" means you need to initialize the master module, and to do that just connect your mobile phone to the "iotinator" wifi network, with password "iotinator", and put the displayed ip in your browser's url bar<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/webApp_init.png"/><br/>Fill in the fields, hit the submit button, your settings will be saved in the EEPROM.||
 |Once initialized, the module will alternatively display the new ssid (I chose to call it "XiotWifi" here) and it's ip on it, as well as your home wifi ssid and it# s ip on it. After a few seconds, it also should display the current date and time.<br/>Yes, it is connected to your home wifi AND exposes its own ssid!<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/iotinator_ready.jpg"/>||
 ||Power the switch module up, first time after flashing the software.<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/switch_init1.jpg"/>|
 ||The screen will show the module's title, "Switch", a blinking "inbound" wifi icon and a message saying it's trying to connect to the "iotinator" ssid. But the master no longer exposes the "iotinator" ssid !|
@@ -42,9 +42,9 @@ Now, with your phone connected to your home ssid (or even to the ssid you set up
 
 We do see that there are actually two "Switch" modules connected, as I mentioned earlier.
 
-The UI for the Switch module allows you to turn the feature on or off. Here I turned if "on", which is shown on the screen. For the demonstration it turns a led on, but it will actually drive a relay to power a lamp, or heater, or whatever.
+The UI for the Switch module allows you to turn the feature on or off. Here I turned if "on", which is shown on the screen. For the demonstration it turns a led on, but it will actually drive a relay to switch a lamp, or heater, or whatever.
 
-<img width="200px" src="/reivaxy/iotinator/blob/master/resources/switch_on.jpg"/>
+<img width="400px" src="/reivaxy/iotinator/blob/master/resources/switch_on.jpg"/>
 
 ## So, what have we seen?
 
