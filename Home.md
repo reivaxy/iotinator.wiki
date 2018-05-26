@@ -1,16 +1,16 @@
 # Welcome to the Xiot Framework wiki!
 
-The purpose of this wiki is to help anyone interested to use and/or collaborate to this project.
+The purpose of this wiki is to help anyone interested in using and/or collaborating to this project.
 
 Let's first look at how it's working right now, from a user perspective.
 
-To have something usefull, you will need to have at least two esp8266 based boards. I obviously haven't tested them all, but a few should be compatible, and I'll list the one I've actually successfully used.
+To have something usefull, you will need to have at least two esp8266 based boards. I obviously haven't tested all available esp8266 boards, but a few should be compatible, and I'll list the one I've actually successfully used.
 
-One one, you will flash the code in the iotinator directory, and it will be the "master".
+On one, you will flash the code from the iotinator directory, and it will be the "master".
 
 On the other one you will flash one of the available modules: iotSwitch, iotXenia, iotLeak...
 
-For now (2018/05/25) only iotSwitch can actually be useful the others are work in progress and "forget me not" landmarks.
+For now (2018/05/25) only iotSwitch can actually be useful, the others are work in progress and "forget me not" landmarks.
 
 So let's say you flashed iotSwitch.
 
@@ -30,17 +30,17 @@ Here is an illustrated chronology:
 ||The Switch module was just waiting for a "iotinator" wifi network! It will then connect to it!<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/switch_init2.jpg"/>|
 |The master module got the Switch module registration request, and sends back the ssid to chose to use: "XiotWifi"<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/iotinator_registration.jpg"/> ||
 ||The Switch module got the configuration when registering, and now switches to the new ssid "XiotWifi", and can display the time it got from iotinator<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/switch_ready.jpg"/><br/>We can see the name of the module was modified. How come!? It's just that I have another Switch module which connected first. So iotinator will rename the second one to the first name available.|
-|Once the 30 seconds are over, iotinator reopens the ssid you chose||
+|Once the 30 seconds are over, iotinator reopens the ssid you chose, and all modules connect using this ssid.||
 
-Now, the configuration is persisted in EEPROM, so when you turn the modules off then on, they will automatically reconnect to the ssid you chose, but iotinator will first expose the default one for 30 seconds, in case new modules need to connect.
+Now, the configuration is persisted in EEPROM, so when you turn the modules off then on, they will automatically reconnect to the ssid you chose, but iotinator will first expose the default ssid for 30 seconds, in case new modules need to connect.
 
-When you want to connect a new module, just press reset on iotinator, and that's it!
+When you want to connect a brand new module, just press reset on iotinator, and that's it!
 
-Now, with your phone connected to your home ssid (or even to the ssid you set up in iotinator), you can open your browser on the IP address displayed (the one according to the ssid you connected to), and in will display the webapp:
+Now, with your phone connected to your home ssid (or even to the ssid you set up in iotinator), you can open your browser on the IP address displayed (the one according to the ssid you connected to), and it will display the webapp:
 
 <img width="300px" src="/reivaxy/iotinator/blob/master/resources/webApp.png"/>
 
-We do see that there are actually two "Switch" modules connected, as I mentioned earlier.
+We can see that there are actually two "Switch" modules connected, as I mentioned earlier.
 
 The UI for the Switch module allows you to turn the feature on or off. Here I turned if "on", which is shown on the screen. For the demonstration it turns a led on, but it will actually drive a relay to switch a lamp, or heater, or whatever.
 
@@ -56,7 +56,7 @@ We have seen that such registered modules then show up on the web app that can d
 
 ## What do we get?
 
-If you just want to use modules, you get cheap stuff to make your home smarter, monitor and control stuff from wherever in the world when traveling around, using one single web application (and, later, SMS too).
+If you just want to use modules, you get cheap stuff to make your home smarter, monitor and control stuff from wherever in the world when traveling around, using one single web application (and, later, SMS too). Of course the choice is limited for now, but some are in the works, and hopefully more people will contribute ;)
 
 If you want to design a monitoring and/or control module, you get an easy to use framework that allows you to design a tailored-to-your-needs module with fancy Oled screen and wifi connection in literally just a few lines of code.
 
