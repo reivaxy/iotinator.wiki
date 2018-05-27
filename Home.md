@@ -30,7 +30,7 @@ Here is an illustrated chronology:
 ||The Switch module was just waiting for a "iotinator" wifi network! It will then connect to it!<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/switch_init2.jpg"/>|
 |The master module got the Switch module registration request, and sends back the ssid to chose to use: "XiotWifi"<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/iotinator_registration.jpg"/> ||
 ||The Switch module got the configuration when registering, and now switches to the new ssid "XiotWifi", and can display the time it got from iotinator<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/switch_ready.jpg"/><br/>We can see the name of the module was modified. How come!? It's just that I have another Switch module which connected first. So iotinator will rename the second one to the first name available.|
-|Once the 30 seconds are over, iotinator reopens the ssid you chose, and all modules connect using this ssid.<br/><img width="400px" src="/reivaxy/iotinator/blob/master/resources/iotinator.jpg"/>||
+|Once the 30 seconds are over, iotinator reopens the ssid you chose, and all modules connect using this ssid.<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/iotinator.jpg"/>||
 
 Now, the configuration is persisted in EEPROM, so when you turn the modules off then on, they will automatically reconnect to the ssid you chose, but iotinator will first expose the default ssid for 30 seconds, in case new modules need to connect.
 
