@@ -6,11 +6,11 @@ Let's first look at how it's working right now, from a user perspective.
 
 To have something usefull, you will need to have at least two esp8266 based boards. I obviously haven't tested all available esp8266 boards, but a few should be compatible, and I'll list the ones I've actually successfully used.
 
-On one, you will flash the code from the iotinator directory, and it will be the "master".
+On one, you will flash the code from this iotinator repository, and it will be the "master".
 
 On the other one you will flash one of the available modules (each one has its own repo): iotSwitch, iotXenia, iotLeak...
 
-For now (2018/05/25) only iotSwitch can actually be useful, the others are work in progress and "forget me not" landmarks.
+For now (2018/05/25) only iotSwitch can actually be useful, the others are work in progress and/or "forget me not" place holders.
 
 So let's say you flashed iotSwitch.
 
