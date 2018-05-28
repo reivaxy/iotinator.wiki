@@ -20,7 +20,7 @@ Here is an illustrated chronology:
 
 | iotinator action/screen | Module action/screen |
 |:-:|:-:|
-| Power iotinator up, first time after flashing the software.<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/iotinator_init.jpg"/>| |
+| Power iotinator up, first time after flashing the software.<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/iotinator_init.jpg"/><br/>Please note: my pictures are blurry but the screen is actually sharp and nice!| |
 |The screen is showing the module's name "iotinator", then a steady "outbound" wifi icon, then the default ssid "iotinator" opened by the module as an Access Point, its ip on the network, and the "Please initialize" message.||
 |"Please initialize" means you need to initialize the master module, and to do that just connect your mobile phone to the "iotinator" wifi network, with password "iotinator", and put the displayed ip in your browser's url bar<br/><img  src="/reivaxy/iotinator/blob/master/resources/webApp_init.png"/><br/>Fill in the fields, hit the submit button, your settings will be saved in the EEPROM.||
 |Once initialized, the module will alternatively display the new ssid (I chose to call it "XiotWifi" here) and its ip on it, as well as your home wifi ssid and it# s ip on it. After a few seconds, it also should display the current date and time.<br/>Yes, it is connected to your home wifi AND exposes its own ssid!<br/><img width="200px" src="/reivaxy/iotinator/blob/master/resources/iotinator_ready.jpg"/>||
