@@ -4,7 +4,7 @@ The purpose of this wiki is to help anyone interested in using and/or collaborat
 
 Let's first look at how it's working right now, from a user perspective.
 
-To have something usefull, you will need to have at least two esp8266 based boards. I obviously haven't tested all available esp8266 boards, but a few should be compatible, and I'll list the one I've actually successfully used.
+To have something usefull, you will need to have at least two esp8266 based boards. I obviously haven't tested all available esp8266 boards, but a few should be compatible, and I'll list the ones I've actually successfully used.
 
 On one, you will flash the code from the iotinator directory, and it will be the "master".
 
