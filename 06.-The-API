@@ -1,0 +1,149 @@
+# The API
+
+The API is a set of endpoints, most of which consume and/or return JSON payloads. These have a path that starts with 'api'
+
+For now, three endpoints return an HTML page. It is planned that the master module could offer more than one version of the web app, in which case each version will be one HTML page.
+  
+
+## Master specific endpoints
+
+The master endpoints are available on both its IPs: the one on your home wifi network (once configured), and the one on the wifi network it creates.
+
+
+### Webpages
+
+#### GET /
+When the master module has never been initialized, or when it has just been flashed with a new version of the firmware for which the config version number is different from the previous one,
+the "/" path will return the initalization webpage (of course, only on the ip address on the default wifi network "iotinator", since the custom network is not set yet).
+
+Typically, if you connect your computer or phone to the "iotinator" wifi network and type http://192.168.4.1 in your browser, you'll see the initialization webpage.
+
+<img src="/reivaxy/iotinator/raw/master/resources/webApp_init.png" width="500px"/>
+
+Once the master module is initialized, the same call will display the webApp instead.
+
+#### POST /initSave
+This is the endpoint called by the init page to save the data from the form. It returns the "Init Done" html webpage, but you may not have the time to see it since the master module will switch to the custom wifi ssid you chose.
+
+#### GET /init
+If you need to modify the master configuration, this endpoint will provide the init page again. It's the same as "/" when the module is not initialized.
+
+It's conveninent for debuging for now, not sure it will stay, especially once the GSM card will be available.
+
+### The 'api' endpoints
+
+#### GET /api/config
+This is the endpoint that each module will call when it connects to the wifi network opened by the master.
+
+The master will respond with a payload providing the custom network name and password, the current date and time, and other information:
+
+    {
+        "version": "1.0",
+        "APInitialized": true,
+        "APSsid": "toto",
+        "APPwd": "tototutu",
+        "timestamp": 1526813694,
+        "homeWifiConnected": true,
+        "gsmEnabled": false,
+        "timeInitialized": true
+    }
+    
+- APInitialized: (Access Point Initialized): true means that the custom wifi has been configured (Reminder: as long as it has not, the default 'iotinator/iotinator' will be used).
+- APSsid: the custom ssid you chose when initializing the master module on its initialization page.
+- APPwd: the password for this ssid
+- timestamp: the current date and time
+- homeWifiConnected: true means the master is connected to the home network.
+- gsmEnabled: true means the master is equipped with a GSM board and SIM Card
+- timeInitialized: true means a NTP server has returned the current date and time. 
+
+
+#### POST /api/register
+
+This is the endpoint called by a module that needs to register itself to the master module
+
+TODO
+
+
+#### POST /api/refresh
+
+This is the endpoint called by a module that needs to refresh the data the master keeps in its agent list.
+
+TODO
+ 
+ 
+#### GET /api/swarmReset
+
+Although it's a GET, it will reset all the modules, master and registered agents: they will reinitialize the EEPROM saved configuration to the default values. Factory reset !
+
+#### GET /api/list
+
+This call returns a json map in which each item is the data from one registered module. The key of this item in the map is the MAC address of the module on the custom wifi network.
+ 
+For instance:
+
+     {
+         "60:01:94:0c:31:13": {
+             "name": "Switch_3",
+             "ip": "192.168.4.2",
+             "canSleep": false,
+             "pong": true,
+             "uiClassName": "switchUIClass",
+             "heap": 37624,
+             "custom": "{\"status\":\"off\"}"
+         },
+         "60:01:94:0c:31:14": {
+             "name": "Leak",
+             "ip": "192.168.4.3",
+             "canSleep": false,
+             "pong": true,
+             "uiClassName": "leakUIClass",
+             "heap": 38448,
+             "custom": "{\"autoWake\":0}"
+         }
+     }
+
+- name: name of the module.
+- ip: ip of the module
+- canSleep: means a module can use the sleep mode of the ESP8266, and should therefore not be pinged regularly by master
+- pong: true means the module has answered to last ping from master
+- uiClassName: name of the directory holding the js and css files for this module's UI
+- heap: available memory on the heap, for monitoring purpose and memory leak detection
+- custom: the module's custom data. 
+     
+The important feature of this payload is that the "custom" field holds stringyfied JSON, which is the "customData" of the module. The structure of this JSON is opaque to the master module, and keeping it as a string makes keeping it in memory and allocating space for it much safer and easier.
+If is parsed by the module's UI js code to display what needs to be displayed for the module.
+
+## Agent Module endpoints
+
+#### GET /api/ping
+
+Returns the customData of the module, that will be saved by the master, as well as the heap size: memory available on the heap, for monitoring.
+
+This is the data that will be fetched by the UI
+
+TODO payload
+
+#### GET /api/moduleReset
+
+Although it's a GET, it will reset the module: reinitialize the EEPROM saved configuration to the default values. Factory reset !
+
+#### POST /api/rename
+
+This is to rename the module. When an agent module registers itself to the master module, if it has the same name than an already other reigstered agent module, then it will be renamed.
+The new name is the original name to which an underscore and a number is appended.
+
+TODO payload
+
+#### GET /api/data
+
+This request will return the customData. Almost same as /api/ping, no heap size... Mostly for symetry with:
+
+TODO: payload
+
+#### PUT /api/data
+
+When the UI needs to save some data, it will send a payload to the master module with a custom header containing the ip of the agent module to which this payload should be forwarded.
+The master module will then PUT the payload on this endpoint on the specified IP.
+
+TODO: payload
+
