@@ -40,7 +40,7 @@ Now, with your phone connected to your home ssid (or even to the ssid you set up
 
 <img width="300px" src="/reivaxy/iotinator/blob/master/resources/webApp.png"/>
 
-We can see that there are actually two "Switch" modules connected, as I mentioned earlier.
+We can see that there are actually other modules connected, so they show up on the page.
 
 The UI for the Switch module allows you to turn on or off a device connected to it. Here I turned if "on", which is shown on the screen. For the demonstration it turns a led on, but it will actually drive a relay to switch a lamp, or heater, or whatever.
 
