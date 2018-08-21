@@ -8,9 +8,7 @@ To have something usefull, you will need to have at least two esp8266 based boar
 
 On one, you will flash the code from this iotinator repository, and it will be the "master".
 
-On the other one you will flash one of the available modules (each one has its own repo): iotSwitch, iotXenia, iotLeak...
-
-For now (2018/05/25) only iotSwitch can actually be useful, the others are work in progress and/or "forget me not" place holders.
+On the other one you will flash one of the available modules (each one has its own repo): iotSwitch, iotFan, iotDimmer...
 
 So let's say you flashed iotSwitch. And you powered up the two boards...
 
