@@ -60,7 +60,7 @@ If you want to design a monitoring and/or control module, you get an easy to use
 
 The code for the Switch module is here: https://github.com/reivaxy/iotSwitch
 
-The code for its UI is here: https://github.com/reivaxy/iotinator/tree/master/webSite/app/switchUIClass (It should probably also be in the iotSwitch repo, and may move there at some point, but for now it's much easier to leave it here).
+The code for its UI is here: https://github.com/reivaxy/iotinator/tree/master/webSite/htdocs/app/switchUIClass (It should probably also be in the iotSwitch repo, and may move there at some point, but for now it's much easier to leave it here).
 
 As you can see by yourself there is not much of it !
 
