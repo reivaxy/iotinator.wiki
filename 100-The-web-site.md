@@ -6,8 +6,6 @@ Its purpose is multiple:
 - host a database to store statistics and logs for agents that may need this (like weather station, aquarium monitoring...)
 - host a user database, to authenticate master module registration, statistic and log recording.
 
-A secret API KEY must be provided to register a master module on the website, and will be required for other operations once they are implemented.
-
 The web server needs to run php and a mySql database, preferably on Apache, or you'll have to adapt the provided configuration files.
 
 The necessary files for this website are in the "webSite" folder (great name), including the sql files to create the tables in your database server. 
@@ -36,4 +34,4 @@ Depending on your hosting plan, you can setup sub-domains, and I've created http
 ## Database
 For now, it holds a table for users, and one for master module autodiscovery.
 The user table holds an API KEY per user, that needs to be provided to somehow authenticate requests that need to be.
-Scripts to create them are provided in the webSite directory for the repo.
+Scripts to create these tables are provided in the webSite/sql directory for the repo.
